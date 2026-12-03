@@ -1201,6 +1201,10 @@ and item_meta = {
   diagnostic_item : string option;
       (** If the item is a rustc diagnostic item, record its internal
           identifier. *)
+  visible_path : string option;
+      (** For an item of another crate, the path rustc prints for it, which goes
+          through public re-exports (e.g. [std::iter::Extend] for
+          [core::iter::traits::collect::Extend]). *)
   has_errors : bool;
       (** Whether an error occurred while translating this item. *)
 }

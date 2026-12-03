@@ -1098,6 +1098,12 @@ impl<'tcx> TranslateCtx<'tcx> {
             name_opacity
         };
 
+        let visible_path = def
+            .def_id()
+            .as_real_def_id()
+            .filter(|id| !id.is_local())
+            .map(|id| rustc_middle::ty::print::with_no_trimmed_paths!(self.tcx.def_path_str(id)));
+
         ItemMeta {
             name,
             span,
@@ -1110,6 +1116,7 @@ impl<'tcx> TranslateCtx<'tcx> {
             opacity,
             lang_item,
             diagnostic_item,
+            visible_path,
             has_errors: false,
         }
     }
