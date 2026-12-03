@@ -140,11 +140,38 @@ let move_under_binder_subst : subst =
     tr_self = empty_subst.tr_self;
   }
 
-(** Visitor that shifts all bound variables by the given delta *)
+(** Visitor that shifts all bound variables by the given delta, except those
+    bound by a binder inside the visited value. The environment is the delta and
+    the number of binders entered. *)
+let st_shift_under_visitor =
+  object
+    inherit [_] map_statement as super
+
+    method! visit_binder visit_value (delta, depth) x =
+      super#visit_binder visit_value (delta, depth + 1) x
+
+    method! visit_region_binder visit_value (delta, depth) x =
+      super#visit_region_binder visit_value (delta, depth + 1) x
+
+    method! visit_de_bruijn_id (delta, depth) dbid =
+      if 0 <= dbid && dbid < depth then dbid else dbid + delta
+  end
+
+(** Visitor that shifts all bound variables by the given delta, except those
+    bound inside the visited value *)
 let st_shift_visitor =
-  object (self)
-    inherit [_] map_statement
-    method! visit_de_bruijn_id delta dbid = dbid + delta
+  object
+    method visit_region delta = st_shift_under_visitor#visit_region (delta, 0)
+    method visit_ty delta = st_shift_under_visitor#visit_ty (delta, 0)
+
+    method visit_constant_expr_kind delta =
+      st_shift_under_visitor#visit_constant_expr_kind (delta, 0)
+
+    method visit_trait_ref_kind delta =
+      st_shift_under_visitor#visit_trait_ref_kind (delta, 0)
+
+    method visit_region_args delta =
+      st_shift_under_visitor#visit_region_args (delta, 0)
   end
 
 (* Shift the the substitution under one binder. *)
