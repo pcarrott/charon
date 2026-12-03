@@ -215,6 +215,8 @@ impl ZipAst for ItemComparer<'_> {
             opacity: left_opacity,
             lang_item: left_lang_item,
             diagnostic_item: left_diagnostic_item,
+            // Derived from `name`.
+            visible_path: _,
             has_errors: left_has_errors,
         } = left;
         let ItemMeta {
@@ -228,6 +230,7 @@ impl ZipAst for ItemComparer<'_> {
             opacity: right_opacity,
             lang_item: right_lang_item,
             diagnostic_item: right_diagnostic_item,
+            visible_path: _,
             has_errors: right_has_errors,
         } = right;
 
