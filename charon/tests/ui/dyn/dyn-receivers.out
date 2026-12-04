@@ -140,7 +140,7 @@ where
 }
 
 // Full name: alloc::boxed::{impl Drop for Box<T, A>[TraitClause0, TraitClause1, TraitClause2]}::drop
-pub fn impl_Drop_for_Box::drop<'_0, T, A>(_1: &'_0 mut Box<T, A>[TraitClause0, TraitClause1, TraitClause2])
+pub fn impl_Drop_for_Box::drop<'_0, #[may_dangle] T, A>(_1: &'_0 mut Box<T, A>[TraitClause0, TraitClause1, TraitClause2])
 where
     TraitClause0: (T: MetaSized),
     TraitClause1: (A: Sized),
@@ -210,7 +210,7 @@ where
 }
 
 // Full name: alloc::rcs::arc::{impl Drop for Arc<T, A>[TraitClause0, TraitClause1, TraitClause2]}::drop
-pub fn impl_Drop_for_Arc::drop<'_0, T, A>(_1: &'_0 mut Arc<T, A>[TraitClause0, TraitClause1, TraitClause2])
+pub fn impl_Drop_for_Arc::drop<'_0, #[may_dangle] T, A>(_1: &'_0 mut Arc<T, A>[TraitClause0, TraitClause1, TraitClause2])
 where
     TraitClause0: (T: MetaSized),
     TraitClause1: (A: Sized),
@@ -266,7 +266,7 @@ where
 }
 
 // Full name: alloc::rcs::rc::{impl Drop for Rc<T, A>[TraitClause0, TraitClause1, TraitClause2]}::drop
-pub fn impl_Drop_for_Rc::drop<'_0, T, A>(_1: &'_0 mut Rc<T, A>[TraitClause0, TraitClause1, TraitClause2])
+pub fn impl_Drop_for_Rc::drop<'_0, #[may_dangle] T, A>(_1: &'_0 mut Rc<T, A>[TraitClause0, TraitClause1, TraitClause2])
 where
     TraitClause0: (T: MetaSized),
     TraitClause1: (A: Sized),
