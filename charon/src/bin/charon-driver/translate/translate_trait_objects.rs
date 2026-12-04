@@ -130,6 +130,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
             binder.existential_ty.index,
             binder.existential_ty.name,
             Variance::Unknown,
+            false,
         );
         let ty = TyKind::TypeVar(DeBruijnVar::new_at_zero(ty_id)).into_ty();
 

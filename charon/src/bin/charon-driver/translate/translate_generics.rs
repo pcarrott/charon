@@ -103,6 +103,7 @@ impl<'tcx> BindingLevel<'tcx> {
         def_id: front::DefId,
         variance: Variance,
         mutability: LifetimeMutability,
+        may_dangle: bool,
     ) -> RegionId {
         let name = if self.used_region_names.insert(region.name) {
             translate_region_name(region.name)
@@ -120,6 +121,7 @@ impl<'tcx> BindingLevel<'tcx> {
             variance,
             mutability,
             late_bound: false,
+            may_dangle,
         });
         self.early_region_vars.insert(region, rid);
         // FIXME: is that used?
@@ -174,6 +176,7 @@ impl<'tcx> BindingLevel<'tcx> {
         rid: u32,
         name: front::Symbol,
         variance: Variance,
+        may_dangle: bool,
     ) -> TypeVarId {
         // Type vars comping from `impl Trait` arguments have as their name the whole `impl Trait`
         // expression. We turn it into an identifier.
@@ -188,6 +191,7 @@ impl<'tcx> BindingLevel<'tcx> {
             index,
             name,
             variance,
+            may_dangle,
         });
         self.type_vars.insert(rid, Some(var_id));
         var_id
@@ -489,6 +493,7 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
                     param.def_id.clone(),
                     variance,
                     mutability,
+                    param.may_dangle,
                 );
             }
             front::GenericParamDefKind::Type {
@@ -505,9 +510,12 @@ impl<'tcx, 'ctx> ItemTransCtx<'tcx, 'ctx> {
                 inference_value: None,
                 ..
             } => {
-                let _ =
-                    self.innermost_binder_mut()
-                        .push_type_var(param.index, param.name, variance);
+                let _ = self.innermost_binder_mut().push_type_var(
+                    param.index,
+                    param.name,
+                    variance,
+                    param.may_dangle,
+                );
             }
             front::GenericParamDefKind::Const { ty, .. } => {
                 let span = self.def_span(&param.def_id);

@@ -123,6 +123,9 @@ pub struct TypeParam {
     pub name: String,
     /// Variance of this parameter.
     pub variance: Variance,
+    /// Whether this parameter is marked `#[may_dangle]`, which only the parameters of a `Drop`
+    /// impl can be: the destructor promises not to access data of this type.
+    pub may_dangle: bool,
 }
 
 /// A region variable in a signature or binder.
@@ -142,6 +145,9 @@ pub struct RegionParam {
     /// Whether this region is "late bound", which means that it is unconstrained by the trait
     /// system and thus may be used in a `for<..>` binder.
     pub late_bound: bool,
+    /// Whether this parameter is marked `#[may_dangle]`, which only the parameters of a `Drop`
+    /// impl can be: the destructor promises not to access data borrowed for this lifetime.
+    pub may_dangle: bool,
 }
 
 /// The nature of locations where a given lifetime parameter is used. If this lifetime ever flows
@@ -241,6 +247,7 @@ impl TypeParam {
             index,
             name,
             variance,
+            may_dangle: false,
         }
     }
 }
@@ -253,6 +260,7 @@ impl RegionParam {
             variance,
             mutability: LifetimeMutability::Unknown,
             late_bound: false,
+            may_dangle: false,
         }
     }
 }

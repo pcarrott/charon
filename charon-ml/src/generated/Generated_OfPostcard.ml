@@ -1158,7 +1158,10 @@ and region_param_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
      let* variance = variance_of_postcard ctx st in
      let* mutability = lifetime_mutability_of_postcard ctx st in
      let* late_bound = bool_of_postcard ctx st in
-     Ok ({ index; name; variance; mutability; late_bound } : region_param))
+     let* may_dangle = bool_of_postcard ctx st in
+     Ok
+       ({ index; name; variance; mutability; late_bound; may_dangle }
+         : region_param))
 
 and rvalue_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
     (rvalue, string) result =
@@ -1469,7 +1472,8 @@ and type_param_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
     (let* index = type_var_id_of_postcard ctx st in
      let* name = string_of_postcard ctx st in
      let* variance = variance_of_postcard ctx st in
-     Ok ({ index; name; variance } : type_param))
+     let* may_dangle = bool_of_postcard ctx st in
+     Ok ({ index; name; variance; may_dangle } : type_param))
 
 and type_pattern_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
     (type_pattern, string) result =

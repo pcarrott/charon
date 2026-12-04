@@ -169,6 +169,10 @@ pub struct GenericParamDef<'tcx> {
         }
     })]
     pub variance: Option<Variance>,
+    /// Whether this parameter is marked `#[may_dangle]` (rustc's `pure_wrt_drop`, which is kept in
+    /// crate metadata unlike the attributes of generic parameters). Synthetic items have none.
+    #[value(self.pure_wrt_drop && s.owner().as_synthetic(s).is_none())]
+    pub may_dangle: bool,
 }
 
 /// Reflects [`ty::GenericParamDefKind`]

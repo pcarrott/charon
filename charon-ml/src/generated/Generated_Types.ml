@@ -735,6 +735,10 @@ and region_param = {
       (** Whether this region is "late bound", which means that it is
           unconstrained by the trait system and thus may be used in a [for<..>]
           binder. *)
+  may_dangle : bool;
+      (** Whether this parameter is marked [#[may_dangle]], which only the
+          parameters of a [Drop] impl can be: the destructor promises not to
+          access data borrowed for this lifetime. *)
 }
 
 (** The value of a trait associated type. *)
@@ -991,6 +995,10 @@ and type_param = {
           level. *)
   name : string;  (** Variable name *)
   variance : variance;  (** Variance of this parameter. *)
+  may_dangle : bool;
+      (** Whether this parameter is marked [#[may_dangle]], which only the
+          parameters of a [Drop] impl can be: the destructor promises not to
+          access data of this type. *)
 }
 
 (** A type-level pattern used by [[TyKind::Pattern]]. *)
