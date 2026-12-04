@@ -1,0 +1,10 @@
+# Final LLBC before serialization:
+
+struct () {}
+
+// Full name: unit_struct::{Unit}::method
+pub fn method()
+= <opaque>
+
+
+
