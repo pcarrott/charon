@@ -973,6 +973,7 @@ mod tests {
                 monomorphic_layouts: Default::default(),
                 ptr_metadata: PtrMetadata::None,
                 marker_traits: None,
+                has_drop_impl: false,
             },
         );
         let ty = TyKind::Adt(TypeDeclRef::new(

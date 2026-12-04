@@ -44,6 +44,9 @@ pub struct TypeDecl {
     /// Which built-in marker traits are implemented by this type. This is only known for
     /// monomorphic types.
     pub marker_traits: Option<Box<ImplementsMarkerTraits>>,
+    /// Whether the type has a `Drop` impl, which runs before its fields are dropped. This is
+    /// known even when the impl is not translated.
+    pub has_drop_impl: bool,
 }
 
 generate_index_type!(VariantId, "Variant");

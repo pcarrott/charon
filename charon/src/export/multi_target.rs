@@ -259,6 +259,7 @@ impl ZipAst for ItemComparer<'_> {
             monomorphic_layouts: _,
             ptr_metadata: left_ptr_metadata,
             marker_traits: left_marker_traits,
+            has_drop_impl: left_has_drop_impl,
         } = left;
         let TypeDecl {
             def_id: right_def_id,
@@ -270,6 +271,7 @@ impl ZipAst for ItemComparer<'_> {
             monomorphic_layouts: _,
             ptr_metadata: right_ptr_metadata,
             marker_traits: right_marker_traits,
+            has_drop_impl: right_has_drop_impl,
         } = right;
 
         self.visit(left_def_id, right_def_id)?;
@@ -278,7 +280,8 @@ impl ZipAst for ItemComparer<'_> {
         self.visit(left_src, right_src)?;
         self.visit(left_kind, right_kind)?;
         self.visit(left_ptr_metadata, right_ptr_metadata)?;
-        self.visit(left_marker_traits, right_marker_traits)
+        self.visit(left_marker_traits, right_marker_traits)?;
+        self.visit(left_has_drop_impl, right_has_drop_impl)
     }
 }
 

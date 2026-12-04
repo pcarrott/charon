@@ -1763,6 +1763,9 @@ and type_decl = {
   marker_traits : implements_marker_traits option;
       (** Which built-in marker traits are implemented by this type. This is
           only known for monomorphic types. *)
+  has_drop_impl : bool;
+      (** Whether the type has a [Drop] impl, which runs before its fields are
+          dropped. This is known even when the impl is not translated. *)
 }
 
 and type_decl_kind =
