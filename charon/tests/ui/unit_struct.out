@@ -1,0 +1,19 @@
+# Final LLBC before serialization:
+
+struct () {}
+
+// Full name: test_crate::Unit
+pub struct Unit {}
+
+// Full name: test_crate::{Unit}::method
+pub fn method()
+{
+    let mut _0: (); // return
+
+    storage_live(_0)
+    _0 = ()
+    return
+}
+
+
+

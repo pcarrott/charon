@@ -7,6 +7,7 @@ use anyhow::bail;
 use charon_lib::name_matcher::NamePattern;
 use itertools::Itertools;
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CrateNum, DefId, LOCAL_CRATE};
 use rustc_middle::ty::{
     self, FloatTy, IntTy, Mutability, TyCtxt, UintTy, fast_reject::SimplifiedType,
@@ -148,10 +149,16 @@ pub fn def_path_def_ids<'a, 'tcx>(
                 },
             }
         } else {
-            let nameable_children = items.iter().copied().flat_map(|def_id| {
-                let frontend_def: Arc<front::FullDef<'tcx>> = def_id.sinto(s).full_def(s);
-                frontend_def.nameable_children(s)
-            });
+            let nameable_children = items
+                .iter()
+                .copied()
+                // A constructor shares the name of its ADT but has no children; we skip it as
+                // the `FullDef` of a unit constructor from another crate can't be built.
+                .filter(|&def_id| !matches!(tcx.def_kind(def_id), DefKind::Ctor(..)))
+                .flat_map(|def_id| {
+                    let frontend_def: Arc<front::FullDef<'tcx>> = def_id.sinto(s).full_def(s);
+                    frontend_def.nameable_children(s)
+                });
             match elem {
                 PatElem::Ident { name: elem, .. } => {
                     items = nameable_children
