@@ -580,7 +580,7 @@ where
 }
 
 // Full name: test_crate::{impl Drop for MayDangle<T>[TraitClause0]}::drop
-pub fn impl_Drop_for_MayDangle::drop<'_0, T>(self: &'_0 mut MayDangle<T>[TraitClause0])
+pub fn impl_Drop_for_MayDangle::drop<'_0, #[may_dangle] T>(self: &'_0 mut MayDangle<T>[TraitClause0])
 where
     TraitClause0: (T: Sized),
     Outlives0: (T: '_0),
@@ -596,7 +596,7 @@ where
 
 // Full name: test_crate::{impl Drop for MayDangle<T>[TraitClause0]}
 // unsafe to declare
-unsafe impl<T> "impl_Drop_for_MayDangle" Drop for MayDangle<T>[TraitClause0]
+unsafe impl<#[may_dangle] T> "impl_Drop_for_MayDangle" Drop for MayDangle<T>[TraitClause0]
 where
     TraitClause0: (T: Sized),
 {

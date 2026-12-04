@@ -104,7 +104,7 @@ where
 }
 
 // Full name: alloc::vec::{impl Drop for Vec<T, A>[TraitClause0, TraitClause1, TraitClause3]}::drop
-pub fn drop<'_0, T, A>(self: &'_0 mut Vec<T, A>[TraitClause0, TraitClause1, TraitClause3])
+pub fn drop<'_0, #[may_dangle] T, A>(self: &'_0 mut Vec<T, A>[TraitClause0, TraitClause1, TraitClause3])
 where
     TraitClause0: (T: Sized),
     TraitClause1: (A: Sized),

@@ -359,7 +359,7 @@ where
 }
 
 // Full name: alloc::boxed::{impl Drop for Box<T, A>[TraitClause0, TraitClause1, TraitClause2]}::drop
-pub fn impl_Drop_for_Box::drop<'_0, T, A>(self: &'_0 mut Box<T, A>[TraitClause0, TraitClause1, TraitClause2])
+pub fn impl_Drop_for_Box::drop<'_0, #[may_dangle] T, A>(self: &'_0 mut Box<T, A>[TraitClause0, TraitClause1, TraitClause2])
 where
     TraitClause0: (T: MetaSized),
     TraitClause1: (A: Sized),
