@@ -4273,6 +4273,7 @@ and type_decl_of_json (ctx : of_json_ctx) (js : json) :
           ("monomorphic_layouts", monomorphic_layouts);
           ("ptr_metadata", ptr_metadata);
           ("marker_traits", marker_traits);
+          ("has_drop_impl", has_drop_impl);
         ] ->
         let* def_id = type_decl_id_of_json ctx def_id in
         let* item_meta = item_meta_of_json ctx item_meta in
@@ -4289,6 +4290,7 @@ and type_decl_of_json (ctx : of_json_ctx) (js : json) :
         let* marker_traits =
           option_of_json implements_marker_traits_of_json ctx marker_traits
         in
+        let* has_drop_impl = bool_of_json ctx has_drop_impl in
         Ok
           ({
              def_id;
@@ -4300,6 +4302,7 @@ and type_decl_of_json (ctx : of_json_ctx) (js : json) :
              monomorphic_layouts;
              ptr_metadata;
              marker_traits;
+             has_drop_impl;
            }
             : type_decl)
     | _ -> Error "")

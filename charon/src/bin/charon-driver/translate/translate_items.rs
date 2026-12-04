@@ -419,6 +419,11 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
                 .collect(),
         );
         let ptr_metadata = self.translate_ptr_metadata(span, def.this())?;
+        let has_drop_impl = matches!(def.kind(), front::FullDefKind::Adt(_))
+            && def
+                .def_id()
+                .as_real_def_id()
+                .is_some_and(|id| self.frontend_state.base().tcx.adt_destructor(id).is_some());
         let marker_traits = self.outermost_generics().is_empty().then(|| {
             let ty = def.type_of(&self.frontend_state).unwrap();
             let tcx = self.frontend_state.base().tcx;
@@ -447,6 +452,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
             monomorphic_layouts: Default::default(),
             ptr_metadata,
             marker_traits,
+            has_drop_impl,
         })
     }
 

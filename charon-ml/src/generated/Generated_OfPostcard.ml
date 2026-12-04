@@ -3610,6 +3610,7 @@ and type_decl_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
      let* marker_traits =
        option_of_postcard implements_marker_traits_of_postcard ctx st
      in
+     let* has_drop_impl = bool_of_postcard ctx st in
      Ok
        ({
           def_id;
@@ -3621,6 +3622,7 @@ and type_decl_of_postcard (ctx : of_postcard_ctx) (st : postcard_state) :
           monomorphic_layouts;
           ptr_metadata;
           marker_traits;
+          has_drop_impl;
         }
          : type_decl))
 

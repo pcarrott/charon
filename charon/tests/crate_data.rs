@@ -147,6 +147,42 @@ fn marker_traits() -> anyhow::Result<()> {
 }
 
 #[test]
+fn has_drop_impl() -> anyhow::Result<()> {
+    let crate_data = translate(
+        r#"
+        use std::cell::Cell;
+
+        struct WithDrop;
+        impl Drop for WithDrop {
+            fn drop(&mut self) {}
+        }
+        enum EnumWithDrop {}
+        impl Drop for EnumWithDrop {
+            fn drop(&mut self) {}
+        }
+        struct WithoutDrop(Vec<u8>);
+
+        fn f(_: Cell<*mut u8>, _: WithDrop, _: EnumWithDrop, _: WithoutDrop) {}
+        "#,
+    )?;
+    let fmt = crate_data.into_fmt();
+    let has_drop_impl: HashMap<String, bool> = user_type_decls(&crate_data)
+        .into_iter()
+        .map(|decl| {
+            let name = decl.item_meta.name.with_ctx(&fmt).to_string();
+            (name, decl.has_drop_impl)
+        })
+        .collect();
+
+    assert!(has_drop_impl["test_crate::WithDrop"]);
+    assert!(has_drop_impl["test_crate::EnumWithDrop"]);
+    assert!(!has_drop_impl["test_crate::WithoutDrop"]);
+    assert!(has_drop_impl["alloc::vec::Vec"]);
+    assert!(!has_drop_impl["core::cell::Cell"]);
+    Ok(())
+}
+
+#[test]
 fn generic_parameter_variance() -> anyhow::Result<()> {
     let crate_data = translate(
         r#"

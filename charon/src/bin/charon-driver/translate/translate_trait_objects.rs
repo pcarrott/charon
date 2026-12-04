@@ -581,6 +581,7 @@ impl<'tcx> ItemTransCtx<'tcx, '_> {
                 is_freeze: true,
                 is_unpin: true,
             })),
+            has_drop_impl: false,
         })
     }
 }
