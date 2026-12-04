@@ -1389,13 +1389,17 @@ and region_param_of_json (ctx : of_json_ctx) (js : json) :
           ("variance", variance);
           ("mutability", mutability);
           ("late_bound", late_bound);
+          ("may_dangle", may_dangle);
         ] ->
         let* index = region_id_of_json ctx index in
         let* name = option_of_json string_of_json ctx name in
         let* variance = variance_of_json ctx variance in
         let* mutability = lifetime_mutability_of_json ctx mutability in
         let* late_bound = bool_of_json ctx late_bound in
-        Ok ({ index; name; variance; mutability; late_bound } : region_param)
+        let* may_dangle = bool_of_json ctx may_dangle in
+        Ok
+          ({ index; name; variance; mutability; late_bound; may_dangle }
+            : region_param)
     | _ -> Error "")
 
 and rvalue_of_json (ctx : of_json_ctx) (js : json) : (rvalue, string) result =
@@ -1810,11 +1814,18 @@ and type_param_of_json (ctx : of_json_ctx) (js : json) :
     (type_param, string) result =
   combine_error_msgs js __FUNCTION__
     (match js with
-    | `Assoc [ ("index", index); ("name", name); ("variance", variance) ] ->
+    | `Assoc
+        [
+          ("index", index);
+          ("name", name);
+          ("variance", variance);
+          ("may_dangle", may_dangle);
+        ] ->
         let* index = type_var_id_of_json ctx index in
         let* name = string_of_json ctx name in
         let* variance = variance_of_json ctx variance in
-        Ok ({ index; name; variance } : type_param)
+        let* may_dangle = bool_of_json ctx may_dangle in
+        Ok ({ index; name; variance; may_dangle } : type_param)
     | _ -> Error "")
 
 and type_pattern_of_json (ctx : of_json_ctx) (js : json) :

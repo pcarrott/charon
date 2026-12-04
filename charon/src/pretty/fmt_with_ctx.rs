@@ -2332,6 +2332,9 @@ impl<C: AstFormatter> FmtWithCtx<C> for RegionDbVar {
 
 impl<C: AstFormatter> FmtWithCtx<C> for RegionParam {
     fn fmt_with_ctx(&self, ctx: &C, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.may_dangle {
+            write!(f, "#[may_dangle] ")?;
+        }
         if self.mutability.is_mutable() {
             write!(f, "mut ")?;
         }
@@ -3447,6 +3450,9 @@ impl<C: AstFormatter> FmtWithCtx<C> for TypeDeclRef {
 
 impl<C: AstFormatter> FmtWithCtx<C> for TypeParam {
     fn fmt_with_ctx(&self, _ctx: &C, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.may_dangle {
+            write!(f, "#[may_dangle] ")?;
+        }
         write!(f, "{}", self.name)
     }
 }

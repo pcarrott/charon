@@ -1,0 +1,77 @@
+# Final LLBC before serialization:
+
+// Full name: core::marker::MetaSized
+#[fundamental]
+#[lang_item(MetaSized)]
+pub trait MetaSized<Self>
+
+// Full name: core::marker::Sized
+#[fundamental]
+#[lang_item(Sized)]
+pub trait Sized<Self>
+{
+    proof ImpliedClause0: (Self: MetaSized)
+    non-dyn-compatible
+}
+
+struct () {}
+
+// Full name: core::ops::drop::Drop
+#[lang_item(Drop)]
+pub trait Drop<Self>
+{
+    proof ImpliedClause0: (Self: MetaSized)
+    fn drop<'_0_1, Outlives0: (Self: '_0_1)> = core::ops::drop::Drop::drop<'_0_1, Self>[Self]
+    vtable: core::ops::drop::Drop::{vtable}
+}
+
+pub fn core::ops::drop::Drop::drop<'_0, Self>(_1: &'_0 mut Self)
+where
+    TraitClause0: (Self: Drop),
+    Outlives0: (Self: '_0),
+= <opaque>
+
+// Full name: test_crate::Pair
+pub struct Pair<'a, T, U>
+where
+    TraitClause0: (T: Sized),
+    TraitClause1: (U: Sized),
+    Outlives0: (T: 'a),
+{
+  _0: &'a T,
+  _1: U,
+}
+
+// Full name: test_crate::{impl Drop for Pair<'a, T, U>[TraitClause0, TraitClause1]}::drop
+pub fn impl_Drop_for_Pair::drop<#[may_dangle] 'a, '_1, #[may_dangle] T, U>(self: &'_1 mut Pair<'a, T, U>[TraitClause0, TraitClause1])
+where
+    TraitClause0: (T: Sized),
+    TraitClause1: (U: Sized),
+    Outlives0: (T: 'a),
+    Outlives1: ('a: '_1),
+    Outlives2: (T: '_1),
+    Outlives3: (U: '_1),
+{
+    let mut _0: (); // return
+    let self: &'3 mut Pair<'4, T, U>[TraitClause0, TraitClause1]; // arg #1
+
+    storage_live(_0)
+    _0 = ()
+    storage_dead(self)
+    return
+}
+
+// Full name: test_crate::{impl Drop for Pair<'a, T, U>[TraitClause0, TraitClause1]}
+unsafe impl<#[may_dangle] 'a, #[may_dangle] T, U> "impl_Drop_for_Pair" Drop for Pair<'a, T, U>[TraitClause0, TraitClause1]
+where
+    TraitClause0: (T: Sized),
+    TraitClause1: (U: Sized),
+    Outlives0: (T: 'a),
+{
+    proof ImpliedClause0: (Pair<'a, T, U>[TraitClause0, TraitClause1]: MetaSized) = {built_in impl MetaSized for Pair<'a, T, U>[TraitClause0, TraitClause1]}
+    fn drop<'_0_1> = impl_Drop_for_Pair::drop<'a, '_0_1, T, U>[TraitClause0, TraitClause1]
+    vtable: lazy
+}
+
+
+
